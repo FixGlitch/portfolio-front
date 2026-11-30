@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { StaggerContainer, StaggerItem } from "@/components/molecules/stagger"
 import { Link } from "@/components/atoms/link"
 import { Tag } from "@/components/atoms/tag"
@@ -74,6 +74,33 @@ export function ProjectTemplate({ project }: { project: Project }) {
           ))}
         </div>
       </StaggerItem>
+
+      {project.demoUrl && (
+        <StaggerItem>
+          <div className="mt-6">
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/80"
+            >
+              {t("viewDemo")} <ArrowUpRight size={16} strokeWidth={1.75} />
+            </a>
+            <p className="mt-2 text-xs text-muted-foreground">{t("demoNote")}</p>
+          </div>
+        </StaggerItem>
+      )}
+
+      {project.image && (
+        <StaggerItem>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={project.title}
+            className="mt-8 w-full rounded-xl border border-border object-cover"
+          />
+        </StaggerItem>
+      )}
 
       <StaggerItem>
         <article className="mt-10">{project.content.map(renderBlock)}</article>

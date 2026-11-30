@@ -106,6 +106,7 @@ export type Project = {
   metaDescription: string | null
   tags: string[]
   image: string
+  demoUrl: string | null
   content: Block[]
 }
 
@@ -154,6 +155,7 @@ function mapProject(raw: Record<string, unknown>): Project {
     metaDescription: raw.metaDescription ? String(raw.metaDescription) : null,
     tags: Array.isArray(raw.tags) ? (raw.tags as string[]) : [],
     image: imageUrl(image?.url),
+    demoUrl: raw.demoUrl ? String(raw.demoUrl) : null,
     content: convertBlocks(raw.content),
   }
 }
